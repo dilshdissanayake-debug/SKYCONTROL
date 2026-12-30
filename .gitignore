@@ -1,0 +1,9 @@
+target/
+.idea/
+*.iml
+*.class
+*.log
+*.db
+*.db-shm
+*.db-wal
+.DS_Store

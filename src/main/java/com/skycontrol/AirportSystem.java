@@ -30,8 +30,7 @@ public class AirportSystem {
 
         registry = new ComponentRegistry();
 
-        flightComponent =
-                new FlightManagementComponent(new FlightServiceImpl());
+
 
         gateComponent =
                 new GateManagementComponent(new GateAssignmentServiceImpl());
@@ -39,8 +38,16 @@ public class AirportSystem {
         baggageComponent =
                 new BaggageManagementComponent(new BaggageServiceImpl());
 
+        FlightSchedulingService scheduler =
+                new StandardFlightScheduler();
+
         schedulingComponent =
-                new FlightSchedulingComponent(new StandardFlightScheduler());
+                new FlightSchedulingComponent(scheduler);
+
+        flightComponent =
+                new FlightManagementComponent(
+                        new FlightServiceImpl(scheduler)
+                );
 
         staffComponent =
                 new StaffManagementComponent(new StaffServiceImpl());

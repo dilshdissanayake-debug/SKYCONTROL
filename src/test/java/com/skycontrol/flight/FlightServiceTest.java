@@ -78,6 +78,81 @@ class FlightServiceTest {
         );
     }
 
+    @Test
+    void shouldRescheduleFlightWhenNoConflictExists() {
+
+        flightService.registerFlight(createFlight("RO101"));
+
+        LocalDateTime newTime =
+                LocalDateTime.of(2027, 1, 15, 15, 0);
+
+        flightService.rescheduleFlight("RO101", newTime);
+
+        assertEquals(
+                newTime,
+                flightService.findFlight("RO101")
+                        .orElseThrow()
+                        .getScheduledTime()
+        );
+    }
+
+    @Test
+    void shouldRejectReschedulingWhenConflictExists() {
+
+        flightService.registerFlight(createFlight("RO101"));
+
+        flightService.registerFlight(
+                new Flight(
+                        "RO202",
+                        "Lufthansa",
+                        "Frankfurt",
+                        "Timisoara",
+                        LocalDateTime.of(2027, 1, 15, 12, 0)
+                )
+        );
+
+        LocalDateTime conflictingTime =
+                LocalDateTime.of(2027, 1, 15, 11, 0);
+
+        assertThrows(
+                IllegalStateException.class,
+                () -> flightService.rescheduleFlight(
+                        "RO101",
+                        conflictingTime
+                )
+        );
+    }
+
+    @Test
+    void shouldKeepOriginalTimeWhenReschedulingIsRejected() {
+
+        Flight flight = createFlight("RO101");
+
+        LocalDateTime originalTime = flight.getScheduledTime();
+
+        flightService.registerFlight(flight);
+
+        flightService.registerFlight(
+                new Flight(
+                        "RO202",
+                        "Lufthansa",
+                        "Frankfurt",
+                        "Timisoara",
+                        LocalDateTime.of(2027, 1, 15, 12, 0)
+                )
+        );
+
+        assertThrows(
+                IllegalStateException.class,
+                () -> flightService.rescheduleFlight(
+                        "RO101",
+                        LocalDateTime.of(2027, 1, 15, 11, 0)
+                )
+        );
+
+        assertEquals(originalTime, flight.getScheduledTime());
+    }
+
     private Flight createFlight(String flightNumber) {
         return new Flight(
                 flightNumber,

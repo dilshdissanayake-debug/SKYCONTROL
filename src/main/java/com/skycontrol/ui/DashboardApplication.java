@@ -315,17 +315,26 @@ public class DashboardApplication extends Application {
 
     private void showModulePage(String title, String description) {
 
-        content = new VBox(20);
-        content.setPadding(new Insets(35));
+        content = new VBox(24);
+        content.setPadding(new Insets(38, 42, 38, 42));
+
+        content.setStyle(
+                "-fx-background-color: #F3F6FA;"
+        );
+
+        content.setFillWidth(true);
 
         Label heading = new Label(title);
         heading.setStyle(
-                "-fx-font-size: 30px;" +
+                "-fx-font-size: 28px;" +
                         "-fx-font-weight: bold;" +
-                        "-fx-text-fill: #14213D;"
+                        "-fx-text-fill: #0F172A;"
         );
 
         Label details = new Label(description);
+        details.setWrapText(true);
+        details.setMaxWidth(900);
+
         details.setStyle(
                 "-fx-font-size: 14px;" +
                         "-fx-text-fill: #64748B;"
@@ -363,26 +372,55 @@ public class DashboardApplication extends Application {
 
             Button registerButton = new Button("Register Flight");
 
+            registerButton.setPrefHeight(40);
             registerButton.setStyle(
                     "-fx-background-color: #2563EB;" +
                             "-fx-text-fill: white;" +
                             "-fx-font-weight: bold;" +
-                            "-fx-padding: 10 20 10 20;" +
+                            "-fx-font-size: 13px;" +
+                            "-fx-background-radius: 8;" +
                             "-fx-cursor: hand;"
             );
+
+            registerButton.setOnMouseEntered(event ->
+                    registerButton.setStyle(
+                            "-fx-background-color: #1D4ED8;" +
+                                    "-fx-text-fill: white;" +
+                                    "-fx-font-weight: bold;" +
+                                    "-fx-padding: 10 20 10 20;" +
+                                    "-fx-background-radius: 8;" +
+                                    "-fx-cursor: hand;"
+                    )
+            );
+
+            registerButton.setOnMouseExited(event ->
+                    registerButton.setStyle(
+                            "-fx-background-color: #2563EB;" +
+                                    "-fx-text-fill: white;" +
+                                    "-fx-font-weight: bold;" +
+                                    "-fx-padding: 10 20 10 20;" +
+                                    "-fx-background-radius: 8;" +
+                                    "-fx-cursor: hand;"
+                    )
+            );
+
+
 
             Label feedbackLabel = new Label();
             feedbackLabel.setWrapText(true);
 
-            VBox formCard = new VBox(12);
-            formCard.setPadding(new Insets(20));
-            formCard.setMaxWidth(550);
+            VBox formCard = new VBox(16);
+
+            formCard.setPadding(new Insets(25));
+            formCard.setMaxWidth(650);
+            formCard.setFillWidth(true);
 
             formCard.setStyle(
                     "-fx-background-color: white;" +
-                            "-fx-background-radius: 10;" +
+                            "-fx-background-radius: 14;" +
                             "-fx-border-color: #E2E8F0;" +
-                            "-fx-border-radius: 10;"
+                            "-fx-border-radius: 14;" +
+                            "-fx-effect: dropshadow(gaussian, rgba(15,23,42,0.06), 12, 0, 0, 3);"
             );
 
             formCard.getChildren().addAll(
@@ -401,10 +439,30 @@ public class DashboardApplication extends Application {
 
             // Flight search and filtering controls
             TextField searchField = new TextField();
+
+            searchField.setPrefHeight(40);
+            searchField.setStyle(
+                    "-fx-background-color: white;" +
+                            "-fx-background-radius: 8;" +
+                            "-fx-border-color: #CBD5E1;" +
+                            "-fx-border-radius: 8;" +
+                            "-fx-font-size: 13px;"
+            );
+
+
             searchField.setPromptText("Search by flight number, airline or destination...");
             searchField.setPrefWidth(350);
 
             ComboBox<FlightStatus> flightStatusFilter = new ComboBox<>();
+
+            flightStatusFilter.setPrefHeight(40);
+            flightStatusFilter.setStyle(
+                    "-fx-background-color: white;" +
+                            "-fx-background-radius: 8;" +
+                            "-fx-border-color: #CBD5E1;" +
+                            "-fx-border-radius: 8;" +
+                            "-fx-font-size: 13px;"
+            );
             flightStatusFilter.getItems().add(null);
             flightStatusFilter.getItems().addAll(FlightStatus.values());
             flightStatusFilter.setPromptText("Filter by status");
@@ -475,9 +533,11 @@ public class DashboardApplication extends Application {
 
                     flightCard.setStyle(
                             "-fx-background-color: white;" +
-                                    "-fx-background-radius: 10;" +
+                                    "-fx-background-radius: 12;" +
                                     "-fx-border-color: #E2E8F0;" +
-                                    "-fx-border-radius: 10;"
+                                    "-fx-border-radius: 12;" +
+                                    "-fx-border-width: 1;" +
+                                    "-fx-effect: dropshadow(gaussian, rgba(15,23,42,0.05), 8, 0, 0, 2);"
                     );
 
                     Label number = new Label(
@@ -853,6 +913,28 @@ public class DashboardApplication extends Application {
                             "-fx-cursor: hand;"
             );
 
+            assignGateButton.setOnMouseEntered(event ->
+                    assignGateButton.setStyle(
+                            "-fx-background-color: #1D4ED8;" +
+                                    "-fx-text-fill: white;" +
+                                    "-fx-font-weight: bold;" +
+                                    "-fx-padding: 10 20 10 20;" +
+                                    "-fx-background-radius: 8;" +
+                                    "-fx-cursor: hand;"
+                    )
+            );
+
+            assignGateButton.setOnMouseExited(event ->
+                    assignGateButton.setStyle(
+                            "-fx-background-color: #2563EB;" +
+                                    "-fx-text-fill: white;" +
+                                    "-fx-font-weight: bold;" +
+                                    "-fx-padding: 10 20 10 20;" +
+                                    "-fx-background-radius: 8;" +
+                                    "-fx-cursor: hand;"
+                    )
+            );
+
             assignGateButton.setOnAction(event -> {
 
                 try {
@@ -929,16 +1011,18 @@ public class DashboardApplication extends Application {
                 }
             });
 
-            VBox assignmentCard = new VBox(12);
+            VBox assignmentCard = new VBox(16);
 
-            assignmentCard.setPadding(new Insets(20));
-            assignmentCard.setMaxWidth(550);
+            assignmentCard.setPadding(new Insets(25));
+            assignmentCard.setMaxWidth(650);
+            assignmentCard.setFillWidth(true);
 
             assignmentCard.setStyle(
                     "-fx-background-color: white;" +
-                            "-fx-background-radius: 10;" +
+                            "-fx-background-radius: 14;" +
                             "-fx-border-color: #E2E8F0;" +
-                            "-fx-border-radius: 10;"
+                            "-fx-border-radius: 14;" +
+                            "-fx-effect: dropshadow(gaussian, rgba(15,23,42,0.06), 12, 0, 0, 3);"
             );
 
             assignmentCard.getChildren().addAll(
@@ -1037,9 +1121,11 @@ public class DashboardApplication extends Application {
                     gateCard.setPadding(new Insets(18));
                     gateCard.setStyle(
                             "-fx-background-color: white;" +
-                                    "-fx-background-radius: 10;" +
+                                    "-fx-background-radius: 12;" +
                                     "-fx-border-color: #E2E8F0;" +
-                                    "-fx-border-radius: 10;"
+                                    "-fx-border-radius: 12;" +
+                                    "-fx-border-width: 1;" +
+                                    "-fx-effect: dropshadow(gaussian, rgba(15,23,42,0.05), 8, 0, 0, 2);"
                     );
 
                     Label gateName = new Label(
@@ -1260,15 +1346,40 @@ public class DashboardApplication extends Application {
                             "-fx-cursor: hand;"
             );
 
-            VBox formCard = new VBox(12);
-            formCard.setPadding(new Insets(20));
-            formCard.setMaxWidth(550);
+            registerButton.setOnMouseEntered(event ->
+                    registerButton.setStyle(
+                            "-fx-background-color: #1D4ED8;" +
+                                    "-fx-text-fill: white;" +
+                                    "-fx-font-weight: bold;" +
+                                    "-fx-padding: 10 20 10 20;" +
+                                    "-fx-background-radius: 8;" +
+                                    "-fx-cursor: hand;"
+                    )
+            );
+
+            registerButton.setOnMouseExited(event ->
+                    registerButton.setStyle(
+                            "-fx-background-color: #2563EB;" +
+                                    "-fx-text-fill: white;" +
+                                    "-fx-font-weight: bold;" +
+                                    "-fx-padding: 10 20 10 20;" +
+                                    "-fx-background-radius: 8;" +
+                                    "-fx-cursor: hand;"
+                    )
+            );
+
+            VBox formCard = new VBox(16);
+
+            formCard.setPadding(new Insets(25));
+            formCard.setMaxWidth(650);
+            formCard.setFillWidth(true);
 
             formCard.setStyle(
                     "-fx-background-color: white;" +
-                            "-fx-background-radius: 10;" +
+                            "-fx-background-radius: 14;" +
                             "-fx-border-color: #E2E8F0;" +
-                            "-fx-border-radius: 10;"
+                            "-fx-border-radius: 14;" +
+                            "-fx-effect: dropshadow(gaussian, rgba(15,23,42,0.06), 12, 0, 0, 3);"
             );
 
             formCard.getChildren().addAll(
@@ -1349,9 +1460,11 @@ public class DashboardApplication extends Application {
 
                     baggageCard.setStyle(
                             "-fx-background-color: white;" +
-                                    "-fx-background-radius: 10;" +
+                                    "-fx-background-radius: 12;" +
                                     "-fx-border-color: #E2E8F0;" +
-                                    "-fx-border-radius: 10;"
+                                    "-fx-border-radius: 12;" +
+                                    "-fx-border-width: 1;" +
+                                    "-fx-effect: dropshadow(gaussian, rgba(15,23,42,0.05), 8, 0, 0, 2);"
                     );
 
                     Label baggageId = new Label(
@@ -1542,15 +1655,40 @@ public class DashboardApplication extends Application {
                             "-fx-cursor: hand;"
             );
 
-            VBox formCard = new VBox(12);
-            formCard.setPadding(new Insets(20));
-            formCard.setMaxWidth(550);
+            registerButton.setOnMouseEntered(event ->
+                    registerButton.setStyle(
+                            "-fx-background-color: #1D4ED8;" +
+                                    "-fx-text-fill: white;" +
+                                    "-fx-font-weight: bold;" +
+                                    "-fx-padding: 10 20 10 20;" +
+                                    "-fx-background-radius: 8;" +
+                                    "-fx-cursor: hand;"
+                    )
+            );
+
+            registerButton.setOnMouseExited(event ->
+                    registerButton.setStyle(
+                            "-fx-background-color: #2563EB;" +
+                                    "-fx-text-fill: white;" +
+                                    "-fx-font-weight: bold;" +
+                                    "-fx-padding: 10 20 10 20;" +
+                                    "-fx-background-radius: 8;" +
+                                    "-fx-cursor: hand;"
+                    )
+            );
+
+            VBox formCard = new VBox(16);
+
+            formCard.setPadding(new Insets(25));
+            formCard.setMaxWidth(650);
+            formCard.setFillWidth(true);
 
             formCard.setStyle(
                     "-fx-background-color: white;" +
-                            "-fx-background-radius: 10;" +
+                            "-fx-background-radius: 14;" +
                             "-fx-border-color: #E2E8F0;" +
-                            "-fx-border-radius: 10;"
+                            "-fx-border-radius: 14;" +
+                            "-fx-effect: dropshadow(gaussian, rgba(15,23,42,0.06), 12, 0, 0, 3);"
             );
 
             formCard.getChildren().addAll(
@@ -1632,9 +1770,11 @@ public class DashboardApplication extends Application {
 
                     staffCard.setStyle(
                             "-fx-background-color: white;" +
-                                    "-fx-background-radius: 10;" +
+                                    "-fx-background-radius: 12;" +
                                     "-fx-border-color: #E2E8F0;" +
-                                    "-fx-border-radius: 10;"
+                                    "-fx-border-radius: 12;" +
+                                    "-fx-border-width: 1;" +
+                                    "-fx-effect: dropshadow(gaussian, rgba(15,23,42,0.05), 8, 0, 0, 2);"
                     );
 
                     Label staffId = new Label(
@@ -1889,15 +2029,40 @@ public class DashboardApplication extends Application {
                             "-fx-cursor: hand;"
             );
 
-            VBox formCard = new VBox(12);
-            formCard.setPadding(new Insets(20));
-            formCard.setMaxWidth(550);
+            reportButton.setOnMouseEntered(event ->
+                    reportButton.setStyle(
+                            "-fx-background-color: #1D4ED8;" +
+                                    "-fx-text-fill: white;" +
+                                    "-fx-font-weight: bold;" +
+                                    "-fx-padding: 10 20 10 20;" +
+                                    "-fx-background-radius: 8;" +
+                                    "-fx-cursor: hand;"
+                    )
+            );
+
+            reportButton.setOnMouseExited(event ->
+                    reportButton.setStyle(
+                            "-fx-background-color: #2563EB;" +
+                                    "-fx-text-fill: white;" +
+                                    "-fx-font-weight: bold;" +
+                                    "-fx-padding: 10 20 10 20;" +
+                                    "-fx-background-radius: 8;" +
+                                    "-fx-cursor: hand;"
+                    )
+            );
+
+            VBox formCard = new VBox(16);
+
+            formCard.setPadding(new Insets(25));
+            formCard.setMaxWidth(650);
+            formCard.setFillWidth(true);
 
             formCard.setStyle(
                     "-fx-background-color: white;" +
-                            "-fx-background-radius: 10;" +
+                            "-fx-background-radius: 14;" +
                             "-fx-border-color: #E2E8F0;" +
-                            "-fx-border-radius: 10;"
+                            "-fx-border-radius: 14;" +
+                            "-fx-effect: dropshadow(gaussian, rgba(15,23,42,0.06), 12, 0, 0, 3);"
             );
 
             formCard.getChildren().addAll(
@@ -2001,10 +2166,11 @@ public class DashboardApplication extends Application {
 
                     incidentCard.setStyle(
                             "-fx-background-color: white;" +
-                                    "-fx-background-radius: 10;" +
+                                    "-fx-background-radius: 12;" +
                                     "-fx-border-color: " + borderColor + ";" +
                                     "-fx-border-width: 2;" +
-                                    "-fx-border-radius: 10;"
+                                    "-fx-border-radius: 12;" +
+                                    "-fx-effect: dropshadow(gaussian, rgba(15,23,42,0.06), 8, 0, 0, 2);"
                     );
 
                     Label incidentName = new Label(
@@ -3400,14 +3566,16 @@ public class DashboardApplication extends Application {
         launch(args);
     }
 
+
     private static class PdfReportWriter {
 
         private final PDDocument document;
         private PDPageContentStream stream;
         private float y;
+        private int pageNumber = 0;
 
         private static final float LEFT = 50;
-        private static final float BOTTOM = 55;
+        private static final float BOTTOM = 65;
         private static final float PAGE_WIDTH = PDRectangle.A4.getWidth();
 
         PdfReportWriter(PDDocument document) throws IOException {
@@ -3417,29 +3585,79 @@ public class DashboardApplication extends Application {
 
         private void newPage() throws IOException {
 
+            // Finish the previous page with its footer.
             if (stream != null) {
+                writeFooter();
                 stream.close();
             }
 
             PDPage page = new PDPage(PDRectangle.A4);
             document.addPage(page);
 
+            pageNumber++;
+
             stream = new PDPageContentStream(document, page);
-            y = 790;
 
-            writeText("SKYCONTROL | AIRPORT OPERATIONS", 8, 50, 820,
-                    Standard14Fonts.FontName.HELVETICA_BOLD);
+            // Professional report header.
+            writeText(
+                    "SKYCONTROL",
+                    19,
+                    LEFT,
+                    805,
+                    Standard14Fonts.FontName.HELVETICA_BOLD
+            );
 
-            y = 785;
+            writeText(
+                    "INTELLIGENT AIRPORT OPERATIONS",
+                    8,
+                    LEFT,
+                    790,
+                    Standard14Fonts.FontName.HELVETICA_BOLD
+            );
+
+            // Header separator.
+            stream.setLineWidth(1);
+            stream.moveTo(LEFT, 778);
+            stream.lineTo(PAGE_WIDTH - LEFT, 778);
+            stream.stroke();
+
+            y = 755;
+        }
+
+        private void writeFooter() throws IOException {
+
+            // Footer separator.
+            stream.setLineWidth(0.7f);
+            stream.moveTo(LEFT, 48);
+            stream.lineTo(PAGE_WIDTH - LEFT, 48);
+            stream.stroke();
+
+            writeText(
+                    "SKYCONTROL | AIRPORT OPERATIONS MANAGEMENT",
+                    8,
+                    LEFT,
+                    32,
+                    Standard14Fonts.FontName.HELVETICA_BOLD
+            );
+
+            writeText(
+                    "Page " + pageNumber,
+                    8,
+                    PAGE_WIDTH - LEFT - 55,
+                    32,
+                    Standard14Fonts.FontName.HELVETICA
+            );
         }
 
         void ensureSpace(float requiredHeight) throws IOException {
+
             if (y - requiredHeight < BOTTOM) {
                 newPage();
             }
         }
 
         void heading(String text) throws IOException {
+
             ensureSpace(35);
 
             y -= 20;
@@ -3456,6 +3674,7 @@ public class DashboardApplication extends Application {
         }
 
         void line(String text) throws IOException {
+
             ensureSpace(20);
 
             writeText(
@@ -3470,6 +3689,7 @@ public class DashboardApplication extends Application {
         }
 
         void tableHeader(String text) throws IOException {
+
             ensureSpace(24);
 
             writeText(
@@ -3484,6 +3704,7 @@ public class DashboardApplication extends Application {
         }
 
         void tableRow(String text) throws IOException {
+
             ensureSpace(20);
 
             writeText(
@@ -3528,10 +3749,13 @@ public class DashboardApplication extends Application {
         }
 
         void close() throws IOException {
+
             if (stream != null) {
+                writeFooter();
                 stream.close();
                 stream = null;
             }
         }
     }
+
 }
